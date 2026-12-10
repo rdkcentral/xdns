@@ -557,7 +557,13 @@ void xdns_handle_sysevent_async(void)
     else
         XDNSSysEventHandlerStarted = TRUE;
 
+#ifndef UNIT_TEST_DOCKER_SUPPORT
     err = pthread_create(&event_handle_thread, NULL, xdns_sysevent_handler_th, NULL);
+#else
+    /* Avoid a never-ending sysevent thread outliving the gtest mocks */
+    UNREFERENCED_PARAMETER(event_handle_thread);
+    err = 0;
+#endif
     if(0 != err)
     {
         CcspTraceError(("%s: create the event handle thread error!\n", __FUNCTION__));
