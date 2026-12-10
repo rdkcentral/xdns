@@ -387,7 +387,7 @@ XDNSRefac_GetParamBoolValue
         {
                 char buf[5] = {0};
                 syscfg_get( NULL, "XDNS_RefacCodeEnable", buf, sizeof(buf));
-                if( buf != NULL )
+                if( buf[0] != '\0' )
                 {
                         int var=atoi(buf);
                         if(var)
@@ -432,7 +432,7 @@ XDNSRefac_SetParamBoolValue
        // Check if XDNS is Enable if not AvoidUnNecesaryXDNSretries.Enable should not be Enabled/Disabled. so, dml will return error.
                 char buf[5] = {0};
                 syscfg_get( NULL, "X_RDKCENTRAL-COM_XDNS", buf, sizeof(buf));
-                if( buf != NULL )
+                if( buf[0] != '\0')
                 {
                         int var=atoi(buf);
 

@@ -334,7 +334,7 @@ CosaUtilGetLowerLayers
 
     while ((pTableStringToken = AnscTcUnlinkToken(pTableListTokenChain)))
     {
-        if ( pTableStringToken->Name )
+        if ( pTableStringToken->Name[0] )
         {
             if(!interface_type_from_name(pTableStringToken->Name, &type))
             {
@@ -639,7 +639,7 @@ CosaUtilGetFullPathNameByKeyword
 
     while ((pTableStringToken = AnscTcUnlinkToken(pTableListTokenChain)))
     {
-        if ( pTableStringToken->Name )
+        if ( pTableStringToken->Name[0] )
         {
             /* Get the string XXXNumberOfEntries */
             pString2 = &pTableStringToken->Name[0];
