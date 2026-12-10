@@ -80,7 +80,7 @@ CcspXdnsDmlTest_gtest_bin_LDADD = \
     $(HOME)/usr/local/lib/libmock_fd.la \
     $(HOME)/usr/local/lib/libmock_libnet.la
 
-CcspXdnsDmlTest_gtest_bin_LDFLAGS = -lgtest -lgmock -lgcov -pthread --coverage
+CcspXdnsDmlTest_gtest_bin_LDFLAGS = -lgtest -lgmock -lgcov -pthread --coverage -Wl,--allow-multiple-definition
 
 #code coverage flags
 AM_CFLAGS += -fprofile-arcs -ftest-coverage
